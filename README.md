@@ -27,8 +27,7 @@ PORT=8080 GA_ID=G-XXXX node server.js   # ポートと GA4 を指定するとき
 まだ無し（手元で動かす版）。
 
 ## コードの置き場所
-- 本体: https://github.com/TicketMe-Meets/ichigeki-oogiri（非公開）
-- コピー: soratoki11703-hash/ichigeki-oogiri-copy（非公開・Actions 停止）
+- https://github.com/soratoki11703-hash/ichigeki-oogiri（公開・個人）
 
 ## 公開版の記録
 まだ無し。
