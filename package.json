@@ -1,0 +1,9 @@
+{
+  "name": "ichigeki-oogiri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一撃大喜利 — オンライン大喜利対戦",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

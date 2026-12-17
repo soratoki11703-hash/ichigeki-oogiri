@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一撃大喜利</title>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル -->
+  <section id="v-title" class="view">
+    <div class="title-wrap">
+      <div class="logo"><span class="logo-sub">ONLINE</span><span class="logo-main">一撃大喜利</span><span class="logo-en">ICHIGEKI OOGIRI</span></div>
+      <label class="field"><span>名前</span><input id="in-name" maxlength="10" autocomplete="nickname"></label>
+      <button id="btn-create" class="btn gold">部屋を作る</button>
+      <div class="or">または</div>
+      <div class="row">
+        <input id="in-code" class="code-input" maxlength="4" placeholder="コード" autocapitalize="characters">
+        <button id="btn-join" class="btn">入る</button>
+      </div>
+      <details class="rules">
+        <summary>遊び方</summary>
+        <ol>
+          <li>お題に、時間内なら何回でも回答できます</li>
+          <li>回答が出るたびに、ほかの人がボタンで採点（1人2回まで）</li>
+          <li>メーター10個が全部点くと「一撃」</li>
+          <li>一撃の数がいちばん多い人が優勝</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- 待合室 -->
+  <section id="v-lobby" class="view">
+    <div class="lobby">
+      <div class="label">部屋のコード</div>
+      <div id="lobby-code" class="big-code"></div>
+      <button id="btn-share" class="btn small">招待リンクをコピー</button>
+      <div class="label">出場者</div>
+      <ul id="lobby-players" class="plist"></ul>
+      <div id="host-settings" class="settings">
+        <label>問題数 <select id="set-rounds"><option>1</option><option selected>3</option><option>5</option></select></label>
+        <label>回答時間 <select id="set-seconds"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="180">180秒</option></select></label>
+      </div>
+      <div id="guest-settings" class="muted"></div>
+      <div class="row">
+        <input id="in-topic" maxlength="80" placeholder="自分たちのお題を足す（なくても可）">
+        <button id="btn-topic" class="btn small">足す</button>
+      </div>
+      <div id="topic-count" class="muted"></div>
+      <button id="btn-start" class="btn gold big">開始</button>
+      <div id="wait-host" class="muted">開始を待っています</div>
+    </div>
+  </section>
+
+  <!-- 対戦 -->
+  <section id="v-game" class="view">
+    <header class="bar">
+      <div id="round-no" class="round-no"></div>
+      <div id="timer" class="timer">--</div>
+      <button id="btn-sound" class="btn tiny">音</button>
+    </header>
+    <div class="topic-board"><div id="topic" class="topic"></div></div>
+
+    <div id="stage" class="stage">
+      <div id="idle" class="idle">回答を待っています</div>
+      <div id="present" class="present">
+        <div class="present-main">
+          <div id="answerer" class="plate"></div>
+          <div class="flip"><div id="flip-text"></div></div>
+        </div>
+        <div id="meter" class="meter"></div>
+      </div>
+      <div id="judges" class="judges"></div>
+      <div id="vote-ui" class="vote-ui">
+        <button id="btn-push" class="push"><span>押す</span></button>
+        <button id="btn-done" class="btn small">これで決定</button>
+      </div>
+      <div id="vote-wait" class="muted center"></div>
+    </div>
+
+    <ul id="scores" class="scores"></ul>
+
+    <form id="answer-form" class="answer-form">
+      <input id="in-answer" maxlength="60" placeholder="回答を書く" autocomplete="off" enterkeyhint="send">
+      <button class="btn gold" id="btn-answer">回答</button>
+    </form>
+    <div id="queue-info" class="queue-info"></div>
+  </section>
+
+  <!-- ラウンド結果・最終結果 -->
+  <section id="v-result" class="view">
+    <div class="result">
+      <div id="result-title" class="result-title"></div>
+      <div id="champion" class="champion"></div>
+      <ol id="ranking" class="ranking"></ol>
+      <div id="best" class="best"></div>
+      <button id="btn-next" class="btn gold">次の問題へ</button>
+      <button id="btn-again" class="btn gold">もう一度</button>
+      <button id="btn-lobby" class="btn">待合室へ</button>
+      <div id="result-wait" class="muted"></div>
+    </div>
+  </section>
+
+  <!-- 一撃の演出 -->
+  <div id="ippon" class="ippon"><div class="ippon-rays"></div><div class="ippon-text">一撃</div><div id="ippon-name" class="ippon-name"></div></div>
+  <div id="toast" class="toast"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

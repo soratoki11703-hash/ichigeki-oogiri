@@ -1,0 +1,212 @@
+:root {
+  --gold: #e8b923;
+  --gold-hi: #fff1b0;
+  --gold-lo: #8a6410;
+  --lamp: #ffd21a;
+  --bg: #000;
+  --panel: #0d0d0f;
+  --line: #2a2a2e;
+  --text: #fff;
+  --muted: #8b8b93;
+  --red: #d8261f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); }
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+/* 舞台の照明：上からのスポット */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(232, 185, 35, .16), transparent 70%);
+}
+#app { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; min-height: 100%; }
+.view { display: none; min-height: 100dvh; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px); }
+.view.on { display: flex; flex-direction: column; }
+
+/* ボタン */
+.btn {
+  font: inherit; font-weight: 800; font-size: 17px; color: var(--text);
+  background: #1a1a1d; border: 1px solid #3a3a40; border-radius: 6px;
+  padding: 14px 20px; cursor: pointer; white-space: nowrap; transition: transform .06s, filter .15s;
+}
+.btn:active { transform: scale(.97); filter: brightness(1.3); }
+.btn:disabled { opacity: .4; }
+.btn.gold {
+  color: #1a1100; border: none;
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%);
+  box-shadow: 0 0 0 1px #5a4108 inset, 0 4px 18px rgba(232, 185, 35, .25);
+}
+.btn.big { font-size: 22px; padding: 18px; }
+.btn.small { font-size: 14px; padding: 10px 14px; }
+.btn.tiny { font-size: 12px; padding: 6px 10px; }
+.btn.tiny.off { opacity: .4; text-decoration: line-through; }
+input, select {
+  font: inherit; font-size: 17px; color: var(--text); background: #111114;
+  border: 1px solid #3a3a40; border-radius: 6px; padding: 13px 14px; width: 100%; min-width: 0;
+}
+input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+select { width: auto; padding: 8px 10px; }
+.row { display: flex; gap: 8px; }
+.muted { color: var(--muted); font-size: 14px; text-align: center; }
+.center { text-align: center; }
+.label { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: .2em; }
+
+/* タイトル */
+.title-wrap { margin: auto 0; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 420px; align-self: center; }
+.logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
+.logo-sub { font-size: 12px; letter-spacing: .5em; color: var(--gold); font-weight: 800; }
+.logo-main {
+  font-size: 58px; font-weight: 900; letter-spacing: .02em; line-height: 1.15;
+  background: linear-gradient(180deg, #fffbe6 0%, var(--gold-hi) 25%, var(--gold) 55%, var(--gold-lo) 80%, #f7d56a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #3d2c05) drop-shadow(0 0 22px rgba(232, 185, 35, .35));
+}
+.logo-en { font-size: 11px; letter-spacing: .45em; color: var(--muted); margin-top: 4px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--gold); font-weight: 800; }
+.or { text-align: center; color: var(--muted); font-size: 13px; }
+.code-input { text-transform: uppercase; letter-spacing: .3em; text-align: center; font-weight: 800; }
+.rules { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.rules summary { cursor: pointer; text-align: center; }
+.rules ol { margin: 10px 0 0 1.4em; line-height: 1.9; }
+
+/* 待合室 */
+.lobby { margin: auto 0; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 460px; align-self: center; text-align: center; }
+.big-code { font-size: 64px; font-weight: 900; letter-spacing: .25em; color: var(--gold); line-height: 1; }
+.plist { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.plist li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; font-weight: 800; position: relative; }
+.plist li.host::after { content: "主催"; position: absolute; top: 4px; right: 6px; font-size: 10px; color: var(--gold); }
+.plist li.off { opacity: .35; }
+.settings { display: flex; gap: 16px; justify-content: center; font-size: 14px; color: var(--muted); }
+
+/* 対戦 */
+#v-game { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); gap: 12px; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.round-no { font-weight: 900; color: var(--gold); font-size: 15px; letter-spacing: .1em; flex: 1; }
+.timer {
+  font-variant-numeric: tabular-nums; font-weight: 900; font-size: 26px; min-width: 64px; text-align: center;
+  border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; background: var(--panel);
+}
+.timer.hurry { color: var(--red); border-color: var(--red); }
+.topic-board {
+  padding: 3px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 30%, var(--gold-lo) 60%, var(--gold) 85%, var(--gold-hi));
+}
+.topic {
+  background: radial-gradient(ellipse at 50% 0%, #1b1b22, #050507 80%);
+  border-radius: 6px; padding: 18px 16px; font-size: 22px; font-weight: 900; line-height: 1.45; text-align: center;
+  min-height: 92px; display: flex; align-items: center; justify-content: center;
+}
+
+.stage { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
+.idle { margin: auto; color: var(--muted); font-weight: 800; letter-spacing: .1em; }
+.present { display: none; gap: 12px; align-items: stretch; }
+.stage.showing .idle { display: none; }
+.stage.showing .present { display: flex; }
+.present-main { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.plate {
+  align-self: flex-start; background: #fff; color: #000; font-weight: 900; font-size: 15px;
+  padding: 4px 14px; border-radius: 3px; border-left: 6px solid var(--gold);
+}
+.flip {
+  flex: 1; background: #fdfdf8; color: #111; border-radius: 4px; min-height: 150px;
+  box-shadow: 0 0 0 6px #1c1c1c, 0 0 0 7px #444, 0 10px 30px rgba(0,0,0,.8);
+  display: flex; align-items: center; justify-content: center; padding: 18px; margin: 7px;
+}
+#flip-text { font-size: 26px; font-weight: 900; line-height: 1.45; text-align: center; word-break: break-word; }
+.flip.pop { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { transform: scale(.85) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* メーター：縦10個 */
+.meter { width: 44px; display: flex; flex-direction: column-reverse; gap: 4px; padding: 6px; background: #0a0a0a; border: 1px solid var(--line); border-radius: 6px; }
+.meter i { flex: 1; min-height: 14px; border-radius: 2px; background: #241f0c; border: 1px solid #332b10; transition: background .1s, box-shadow .1s; }
+.meter i.on { background: var(--lamp); border-color: #fff3a0; box-shadow: 0 0 12px rgba(255, 210, 26, .85); }
+.meter.full i.on { animation: blink .18s steps(2) 6; }
+@keyframes blink { 50% { background: #fff; } }
+
+/* 審査員（採点する人）のランプ */
+.judges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.judge { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; text-align: center; min-width: 70px; }
+.judge .jn { font-size: 12px; font-weight: 800; color: var(--muted); max-width: 90px; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.judge .jl { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+.judge .jl b { width: 16px; height: 16px; border-radius: 50%; background: #222; border: 1px solid #3a3a3a; }
+.judge .jl b.on { background: var(--lamp); box-shadow: 0 0 10px rgba(255, 210, 26, .9); border-color: #fff3a0; }
+.judge.voted { border-color: var(--gold-lo); }
+.judge.voted .jn { color: var(--text); }
+
+.vote-ui { display: none; flex-direction: column; align-items: center; gap: 10px; }
+.vote-ui.on { display: flex; }
+.push {
+  width: 132px; height: 132px; border-radius: 50%; border: none; cursor: pointer; font: inherit;
+  background: radial-gradient(circle at 50% 35%, #fff6c2 0%, var(--gold) 40%, var(--gold-lo) 100%);
+  box-shadow: 0 8px 0 #4a3505, 0 0 0 6px #1a1a1a, 0 0 0 8px #555, 0 12px 30px rgba(232,185,35,.35);
+  transition: transform .05s, box-shadow .05s;
+}
+.push span { font-size: 26px; font-weight: 900; color: #2a1c00; }
+.push:active, .push.hit { transform: translateY(6px); box-shadow: 0 2px 0 #4a3505, 0 0 0 6px #1a1a1a, 0 0 0 8px #555; }
+.push:disabled { filter: grayscale(.6) brightness(.6); }
+
+/* 得点 */
+.scores { list-style: none; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.scores li { flex: 0 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.scores li.me { border-color: var(--gold); }
+.scores li.off { opacity: .35; }
+.scores .sn { font-weight: 800; font-size: 14px; }
+.scores .si { font-weight: 900; color: var(--gold); font-size: 20px; font-variant-numeric: tabular-nums; }
+
+.answer-form {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 8px;
+  padding: 10px 12px calc(env(safe-area-inset-bottom) + 10px); background: rgba(0,0,0,.92);
+  border-top: 1px solid var(--line); max-width: 880px; margin: 0 auto;
+}
+.answer-form .btn { flex: 0 0 auto; }
+.queue-info { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 70px); text-align: center; font-size: 12px; color: var(--gold); pointer-events: none; z-index: 5; }
+
+/* 結果 */
+.result { margin: auto 0; display: flex; flex-direction: column; gap: 14px; text-align: center; width: 100%; max-width: 480px; align-self: center; }
+.result-title { font-size: 20px; font-weight: 900; color: var(--gold); letter-spacing: .15em; }
+.champion { font-size: 40px; font-weight: 900; }
+.champion:empty { display: none; }
+.ranking { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ranking li { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.ranking li:first-child { border-color: var(--gold); }
+.ranking .rk { font-weight: 900; color: var(--gold); width: 1.5em; }
+.ranking .rn { flex: 1; text-align: left; font-weight: 800; }
+.ranking .ri { font-weight: 900; font-size: 22px; color: var(--gold); }
+.ranking .rl { font-size: 12px; color: var(--muted); width: 3.5em; text-align: right; }
+.best { display: flex; flex-direction: column; gap: 6px; }
+.best .bi { background: #fdfdf8; color: #111; border-radius: 4px; padding: 10px; font-weight: 900; text-align: left; }
+.best .bi small { display: block; color: #777; font-weight: 700; font-size: 11px; }
+
+/* 一撃の演出 */
+.ippon { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(0,0,0,.88); overflow: hidden; pointer-events: none; }
+.ippon.on { display: flex; }
+.ippon-rays {
+  position: absolute; width: 220vmax; height: 220vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(232,185,35,.22) 0deg 6deg, transparent 6deg 18deg);
+  animation: spin 6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.ippon-text {
+  position: relative; font-size: min(42vw, 300px); font-weight: 900; line-height: 1;
+  background: linear-gradient(180deg, #fffbe6 0%, var(--gold-hi) 22%, var(--gold) 52%, var(--gold-lo) 78%, #ffe27a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 0 #3d2c05) drop-shadow(0 0 40px rgba(255, 210, 26, .7));
+}
+.ippon.on .ippon-text { animation: slam .55s cubic-bezier(.15, 1.5, .4, 1); }
+@keyframes slam { 0% { transform: scale(3); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); } }
+.ippon-name { position: relative; margin-top: 18px; font-size: 26px; font-weight: 900; background: #fff; color: #000; padding: 4px 18px; border-radius: 3px; }
+.ippon.on::after { content: ""; position: absolute; inset: 0; background: #fff; animation: flash .5s ease-out forwards; }
+@keyframes flash { from { opacity: .9; } to { opacity: 0; } }
+
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px); transform: translateX(-50%); background: #fff; color: #000; font-weight: 800; padding: 10px 16px; border-radius: 6px; z-index: 30; display: none; font-size: 14px; max-width: 90vw; }
+.toast.on { display: block; }
+
+@media (min-width: 720px) {
+  .topic { font-size: 30px; min-height: 120px; }
+  #flip-text { font-size: 36px; }
+  .flip { min-height: 220px; }
+  .meter { width: 60px; }
+}
